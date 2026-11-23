@@ -29,6 +29,7 @@ const EXTRA_TREATMENTS = [
   { num: '13', label: 'PRP',                         slug: 'prp',                      sub: 'Explore platelet-rich plasma procedures and their potential role in selected skin concerns.' },
   { num: '14', label: 'Polynucleotides',             slug: 'polynucleotides',          sub: 'Learn about polynucleotide treatments for skin quality and delicate areas, including around the eyes.' },
   { num: '15', label: 'Medical-Grade Skincare',      slug: 'medical-grade-skincare',   sub: 'Build a personalised skincare routine guided by your skin type, concerns and treatment goals.' },
+  { num: '16', label: 'Hair Loss Treatments',        slug: 'hair-loss-treatments',     sub: 'Understand possible causes of hair thinning and explore selected treatment options, including PRP.' },
 ];
 
 export default function Treatments() {

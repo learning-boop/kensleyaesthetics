@@ -9,12 +9,17 @@ import SeoHead from '../components/SeoHead';
 import QuickContact from '../components/QuickContact';
 import RichText from '../components/RichText';
 import { BookLink, ClosingCta, LongFormSections, TreatmentMedia } from '../components/TreatmentLongForm';
-import { hasSubPages, isRich, localSub } from '../data/richTreatments';
+import { hasSubPages, isRich, localSub, resolveSubSlug } from '../data/richTreatments';
+import { fromUrlSlug, slugCandidates, mainTreatmentUrl, subTreatmentUrl } from '../lib/treatmentUrls';
 import './TreatmentDetail.css';
 import './SubTreatmentDetail.css';
 
 function SubTreatmentDetail({ initialTreatment = null }) {
-  const { slug, subSlug }     = useParams();
+  // Both parts of the address end with the location; `slug` and `subSlug`
+  // below are the short slugs stored in Sanity / the content files.
+  const params  = useParams();
+  const slug    = fromUrlSlug(params.slug);
+  const subSlug = resolveSubSlug(slug, params.subSlug);
   const { openDrawer }         = useAppointment();
 
   const [treatment, setTreatment] = useState(initialTreatment);
@@ -28,7 +33,7 @@ function SubTreatmentDetail({ initialTreatment = null }) {
     // Always fetch fresh data from Sanity so marketer edits appear immediately.
     // initialTreatment (from static build) is shown until the fetch completes.
     if (!slug || !subSlug) return;
-    client.fetch(SUB_TREATMENT_QUERY, { slug, subSlug })
+    client.fetch(SUB_TREATMENT_QUERY, { slug, subSlugs: [...new Set([subSlug, ...slugCandidates(params.subSlug)])] })
       .catch(() => null)
       .then(data => {
         // Long-form treatments (Dermal Fillers): local content until it has been pushed to Sanity.
@@ -152,7 +157,7 @@ function SubTreatmentDetail({ initialTreatment = null }) {
           '@type': 'MedicalProcedure',
           name: treatment.label,
           description: treatment.tagline || treatment.description,
-          url: `https://kensleyaesthetics.com/main-treatments/${slug}/${subSlug}`,
+          url: `https://kensleyaesthetics.com${subTreatmentUrl(slug, subSlug)}`,
           provider: {
             '@type': 'MedicalBusiness',
             name: 'Kensley Aesthetics',
@@ -426,7 +431,7 @@ function SubTreatmentLongForm({ treatment, slug, subSlug }) {
   const parentLabel = treatment.parentLabel || slug
     .replace(/-/g, ' ')
     .replace(/\b\w/g, c => c.toUpperCase());
-  const parentPath = `/main-treatments/${slug}`;
+  const parentPath = mainTreatmentUrl(slug);
   const related = (treatment.relatedTreatments || []).filter(r => r && r.slug);
 
   return (
@@ -435,7 +440,7 @@ function SubTreatmentLongForm({ treatment, slug, subSlug }) {
         title={treatment.seoTitle || `${treatment.label} Newcastle | Kensley Aesthetics`}
         exactTitle={Boolean(treatment.seoTitle)}
         description={(treatment.seoDescription || treatment.tagline || '').slice(0, 160)}
-        path={`${parentPath}/${subSlug}`}
+        path={subTreatmentUrl(slug, subSlug)}
       />
 
       {/* ── BREADCRUMB ───────────────────────────────────── */}

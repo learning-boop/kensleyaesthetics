@@ -205,13 +205,8 @@ export const SKIN_CONCERNS_FAQS = [
  * ──────────────────────────────────────────────────────────── */
 export const TREATMENT_FAQ_UPDATES = {
   // K-12 (Nov 2026 audit): balanced answers replacing absolute claims held in Sanity
-  prp: [
-    {
-      q: 'Is PRP safe?',
-      a: 'PRP uses a sample of your own blood, so an allergic reaction to the injected material is very unlikely. As with any injectable treatment, possible effects include bruising, swelling, redness and tenderness, and less commonly infection. Your clinician will check your suitability and explain the risks at your consultation.',
-    },
-  ],
-
+  // prp: "Is PRP safe?" was retired in Nov 2026 — the page now carries only the FAQs
+  // from the PRP content plan (src/data/prpContent.js / Sanity), like Dermal Fillers.
   'hydro2-facial': [
     {
       q: 'Is there any downtime?',
@@ -310,7 +305,12 @@ const normalise = (s) => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').tri
 
 /** Merge FAQ updates into an existing list: replace matches in place, append the rest. */
 export function mergeFaqs(existing = [], updates = []) {
-  const out = (existing || []).filter((f) => f && f.q).map((f) => ({ q: f.q, a: f.a }));
+  const out = (existing || []).filter((f) => f && f.q).map((f) => ({
+    q: f.q,
+    a: f.a,
+    // optional "Related page" link shown under the answer (long-form treatment pages)
+    ...(f.linkUrl && f.linkLabel ? { linkLabel: f.linkLabel, linkUrl: f.linkUrl } : {}),
+  }));
   for (const u of updates || []) {
     const targets = [u.q, ...[].concat(u.replaces || [])].map(normalise);
     const idx = out.findIndex((f) => targets.includes(normalise(f.q)));

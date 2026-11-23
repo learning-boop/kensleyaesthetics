@@ -163,7 +163,9 @@
       "Bash(SANITY_TOKEN=\"skXXX\" node scripts/push-anti-wrinkle.mjs --apply)",
       "Bash(SANITY_TOKEN=\"skTWguHhFPpchLDP03Gib3f7Am72TPAAm4PqVIMDeGlcWctkAR0fMMt6nLPEjmiNHAIIlHO0AHbVfdXoG03pUGRy627twMJxVhggfMsGaFFzJpfvRHNmCwhLcR4uK2thWJfimBOnikfqiXNfzakJzlmzPMXQqp5TsdM2kxWBl8XJzjNB2oeV\" node scripts/push-anti-wrinkle.mjs --apply)",
       "Bash(curl -s \"https://puzajrus.api.sanity.io/v2024-01-01/data/query/production?query=*%5B_type%20%3D%3D%20%22mainTreatment%22%20%26%26%20slug.current%20%3D%3D%20%22anti-wrinkle-treatments%22%5D%5B0%5D%20%7B%20label%2C%20heroTitle%2C%20tagline%2C%20seoTitle%2C%20treatmentsHeading%2C%20%22introSections%22%3A%20count\\(introSections\\)%2C%20%22pageSections%22%3A%20count\\(pageSections\\)%2C%20%22faqs%22%3A%20count\\(faqs\\)%2C%20%22subTreatments%22%3A%20subTreatments%5B%5D-%3E%20%7B%20label%2C%20%22slug%22%3A%20slug.current%2C%20cardTitle%2C%20%22sections%22%3A%20count\\(pageSections\\)%2C%20%22faqs%22%3A%20count\\(faqs\\)%20%7D%20%7D\" | python -m json.tool)",
-      "Bash(curl -s \"https://puzajrus.api.sanity.io/v2024-01-01/data/query/production?query=*%5B_type%20%3D%3D%20%22subTreatment%22%20%26%26%20parentTreatment-%3Eslug.current%20%3D%3D%20%22anti-wrinkle-treatments%22%5D%20%7C%20order\\(num%20asc\\)%20%7B%20label%2C%20%22slug%22%3A%20slug.current%2C%20%22image%22%3A%20image.asset-%3Eurl%20%7D\" | python -m json.tool)"
+      "Bash(curl -s \"https://puzajrus.api.sanity.io/v2024-01-01/data/query/production?query=*%5B_type%20%3D%3D%20%22subTreatment%22%20%26%26%20parentTreatment-%3Eslug.current%20%3D%3D%20%22anti-wrinkle-treatments%22%5D%20%7C%20order\\(num%20asc\\)%20%7B%20label%2C%20%22slug%22%3A%20slug.current%2C%20%22image%22%3A%20image.asset-%3Eurl%20%7D\" | python -m json.tool)",
+      "Bash(cd D:/creative_touch/renova-next && node scripts/push-skin-boosters.mjs)",
+      "Bash(cd D:/creative_touch/renova-next && node scripts/push-skin-boosters.mjs --apply)"
     ]
   }
 }

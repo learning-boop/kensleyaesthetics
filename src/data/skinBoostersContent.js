@@ -58,8 +58,8 @@ Exosomes are small particles released by cells that carry biological signals. In
 For example, dark under-eye colour is not always caused by skin dehydration, and deeper folds do not necessarily respond to skin boosters. Active skin disease, allergies, previous procedures and the condition of your skin barrier can all change the advice you receive.`,
     },
   ],
-  treatmentsHeading: 'Explore Five Skin Booster Topics in Newcastle',
-  treatmentsIntro: 'The following five sections reflect Kensley\'s treatment menu. Each has its own educational page, with an individual assessment needed before treatment availability and suitability can be confirmed.',
+  treatmentsHeading: '',
+  treatmentsIntro: '',
   pageSections: [
     {
       heading: 'Skin Boosters vs Dermal Fillers: What Is the Difference?',

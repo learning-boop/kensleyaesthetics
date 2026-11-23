@@ -470,6 +470,9 @@
 .bp-faq__a p:last-child { margin-bottom: 0; }
 .bp-faq__a .rt__list { margin: 0 0 12px 20px; }
 .bp-faq__a .rt__list li { margin-bottom: 6px; }
+.bp-faq__a .rt__olist { list-style: decimal outside; margin: 0 0 12px 20px; }
+.bp-faq__a .rt__olist li { margin-bottom: 6px; }
+.bp-faq__a .rt__subhead { font-size: 17px; margin: 14px 0 8px; }
 
 /* ── Post footer (category tag) ─────────────────────────── */
 .bp-footer {

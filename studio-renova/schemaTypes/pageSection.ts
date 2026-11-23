@@ -7,6 +7,8 @@ import { defineType, defineField } from 'sanity'
  * Text format for `body`:
  *   - a blank line starts a new paragraph
  *   - lines starting with "- " become a bullet list
+ *   - lines starting with "1. ", "2. " … become a numbered list
+ *   - a line starting with "## " becomes a sub-heading inside the section
  *   - a line starting with "> " becomes a highlighted quote
  */
 export const pageSection = defineType({
@@ -25,7 +27,7 @@ export const pageSection = defineType({
       title: 'Text',
       type: 'text',
       rows: 10,
-      description: 'Blank line = new paragraph. Start a line with "- " for a bullet, or "> " for a highlighted quote.',
+      description: 'Blank line = new paragraph. Start a line with "- " for a bullet, "1. " for a numbered step, "## " for a sub-heading, or "> " for a highlighted quote.',
     }),
     defineField({
       name: 'linkLabel',

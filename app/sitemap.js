@@ -4,6 +4,8 @@ import { client } from '@/src/lib/sanityClient';
 import { getSubPageParams } from '@/src/lib/subPages';
 import { isWinterEditLive } from '@/src/data/winterEdit';
 import { isMovedMainTreatment } from '@/src/data/movedTreatments';
+import { LONG_FORM_SLUGS } from '@/src/data/richTreatments';
+import { mainTreatmentUrl, subTreatmentUrl } from '@/src/lib/treatmentUrls';
 
 const SITE_URL = 'https://kensleyaesthetics.com';
 
@@ -21,7 +23,7 @@ const FALLBACK_MAIN_TREATMENT_SLUGS = [
   'regenerative-treatments', 'biostimulators', 'microneedling',
   'rf-microneedling', 'hifu', 'chemical-peel', 'hydro2-facial',
   'mesotherapy', 'led-light-therapy', 'profhilo', 'prp',
-  'polynucleotides', 'medical-grade-skincare',
+  'polynucleotides', 'medical-grade-skincare', 'hair-loss-treatments',
 ];
 
 // /book and /treatment-plan are noindexed (thin pages), so they are not listed.
@@ -63,6 +65,7 @@ export default async function sitemap() {
     ...new Set([
       ...(await fetchSlugs(`*[_type == "mainTreatment"]{ "slug": slug.current }`, FALLBACK_MAIN_TREATMENT_SLUGS)),
       ...Object.keys(STATIC_MAIN_TREATMENTS),
+      ...LONG_FORM_SLUGS,
     ]),
   ].filter((slug) => !isMovedMainTreatment(slug)).sort();
 
@@ -95,14 +98,14 @@ export default async function sitemap() {
   }));
 
   const mainTreatmentPages = mainTreatmentSlugs.map((slug) => ({
-    url: `${SITE_URL}/main-treatments/${slug}`,
+    url: `${SITE_URL}${mainTreatmentUrl(slug)}`,
     changeFrequency: 'monthly',
     priority: 0.9,
     lastModified: now,
   }));
 
   const subTreatmentPages = (await getSubPageParams()).map(({ slug, subSlug }) => ({
-    url: `${SITE_URL}/main-treatments/${slug}/${subSlug}`,
+    url: `${SITE_URL}${subTreatmentUrl(slug, subSlug)}`,
     changeFrequency: 'monthly',
     priority: 0.8,
     lastModified: now,

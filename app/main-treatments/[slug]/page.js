@@ -3,8 +3,9 @@ import { STATIC_MAIN_TREATMENTS } from '@/src/data/mainTreatments';
 import { STATIC_SUB_TREATMENTS } from '@/src/data/subTreatments';
 import { TREATMENT_KEYWORDS } from '@/src/data/keywords';
 import { treatmentFaqs } from '@/src/data/pageFaqs';
-import { withLocalMain, hasSubPages } from '@/src/data/richTreatments';
+import { withLocalMain, isLongForm, LONG_FORM_SLUGS } from '@/src/data/richTreatments';
 import { isMovedMainTreatment } from '@/src/data/movedTreatments';
+import { toUrlSlug, fromUrlSlug, mainTreatmentUrl } from '@/src/lib/treatmentUrls';
 import MainTreatmentDetailClient from './MainTreatmentDetailClient';
 
 const SITE_URL = 'https://kensleyaesthetics.com';
@@ -13,9 +14,11 @@ export async function generateStaticParams() {
   const sanity = await client.fetch(`*[_type == "mainTreatment"]{ "slug": slug.current }`);
   const sanitySlugs = sanity.map((t) => t.slug);
   const staticSlugs = Object.keys(STATIC_MAIN_TREATMENTS);
+  // Long-form pages are built from local content even before their Sanity document exists.
   // Profhilo / Polynucleotides moved under Skin Boosters (Nov 2026): not built, old URL 301s.
-  const allSlugs = [...new Set([...sanitySlugs, ...staticSlugs])].filter((s) => !isMovedMainTreatment(s));
-  return allSlugs.map((slug) => ({ slug }));
+  const allSlugs = [...new Set([...sanitySlugs, ...staticSlugs, ...LONG_FORM_SLUGS])].filter((s) => !isMovedMainTreatment(s));
+  // The address ends with the location: /main-treatments/<slug>-newcastle-upon-tyne
+  return allSlugs.map((slug) => ({ slug: toUrlSlug(slug) }));
 }
 
 // Query lives in src/lib/sanityClient.js (shared with the client view).
@@ -34,10 +37,11 @@ async function getTreatmentBase(slug) {
   try {
     data = await client.fetch(FULL_QUERY, { slug });
   } catch (err) {
-    if (!hasSubPages(slug)) throw err;
+    if (!isLongForm(slug)) throw err;
   }
-  // Long-form treatments (Dermal Fillers): use local content until it has been pushed to Sanity.
-  if (hasSubPages(slug)) return withLocalMain(slug, data);
+  // Long-form treatments (src/data/richTreatments.js): use local content until it has
+  // been pushed to Sanity.
+  if (isLongForm(slug)) return withLocalMain(slug, data);
   if (data) {
     if (!data.subTreatments || data.subTreatments.length === 0) {
       data.subTreatments = STATIC_SUB_TREATMENTS[slug] || [];
@@ -68,7 +72,7 @@ function buildDescription(treatment, slug) {
 }
 
 export async function generateMetadata({ params }) {
-  const { slug } = await params;
+  const slug = fromUrlSlug((await params).slug); // slug as stored in Sanity
   const t = await getTreatment(slug);
 
   if (!t) {
@@ -77,7 +81,7 @@ export async function generateMetadata({ params }) {
 
   const title = t.seoTitle || `${t.label} Newcastle | Kensley Aesthetics`;
   const desc = t.seoDescription || buildDescription(t, slug);
-  const url = `${SITE_URL}/main-treatments/${slug}`;
+  const url = `${SITE_URL}${mainTreatmentUrl(slug)}`;
 
   return {
     title,
@@ -96,7 +100,7 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function MainTreatmentDetailPage({ params }) {
-  const { slug } = await params;
+  const slug = fromUrlSlug((await params).slug); // slug as stored in Sanity
   const t = await getTreatment(slug);
 
   const jsonLd = t ? buildJsonLd(t, slug) : null;
@@ -115,7 +119,7 @@ export default async function MainTreatmentDetailPage({ params }) {
 }
 
 function buildJsonLd(treatment, slug) {
-  const url = `${SITE_URL}/main-treatments/${slug}`;
+  const url = `${SITE_URL}${mainTreatmentUrl(slug)}`;
   const priceFrom = treatment.subTreatments
     ?.map(s => parseFloat(String(s.priceIntro || s.priceStandard || '').replace(/[^0-9.]/g, '')))
     .filter(n => Number.isFinite(n) && n > 0)

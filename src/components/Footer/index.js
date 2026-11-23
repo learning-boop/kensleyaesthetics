@@ -19,6 +19,7 @@ const MAIN_TREATMENTS = [
   { label: 'LED Light Therapy',        href: '/main-treatments/led-light-therapy' },
   { label: 'Profhilo',                 href: '/main-treatments/skin-boosters/profhilo-newcastle' },
   { label: 'PRP',                      href: '/main-treatments/prp' },
+  { label: 'Hair Loss Treatments',     href: '/main-treatments/hair-loss-treatments' },
   { label: 'Polynucleotides',          href: '/main-treatments/skin-boosters/polynucleotides-newcastle' },
   { label: 'Medical-Grade Skincare',   href: '/main-treatments/medical-grade-skincare' },
 ];

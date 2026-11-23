@@ -1,5 +1,7 @@
 /**
  * Sub-treatment pages: /main-treatments/<treatment>/<sub-treatment>
+ * Both parts of the address end with the location (src/lib/treatmentUrls.js):
+ *   /main-treatments/dermal-fillers-newcastle-upon-tyne/lip-fillers-newcastle-upon-tyne
  *
  * Sub-treatment pages were removed site-wide in Nov 2026. They are built
  * again ONLY for the treatments in SUB_PAGE_PARENTS (src/data/richTreatments.js)
@@ -8,7 +10,8 @@
  */
 import { client, SUB_TREATMENT_QUERY } from '@/src/lib/sanityClient';
 import { getSubPageParams } from '@/src/lib/subPages';
-import { hasSubPages, isRich, localSub } from '@/src/data/richTreatments';
+import { hasSubPages, isRich, localSub, resolveSubSlug } from '@/src/data/richTreatments';
+import { toUrlSlug, fromUrlSlug, slugCandidates, mainTreatmentUrl, subTreatmentUrl } from '@/src/lib/treatmentUrls';
 import SubTreatmentDetailClient from './SubTreatmentDetailClient';
 
 const SITE_URL = 'https://kensleyaesthetics.com';
@@ -16,14 +19,20 @@ const SITE_URL = 'https://kensleyaesthetics.com';
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return getSubPageParams();
+  const pages = await getSubPageParams();
+  return pages.map(({ slug, subSlug }) => ({ slug: toUrlSlug(slug), subSlug: toUrlSlug(subSlug) }));
 }
 
-async function getSubTreatment(slug, subSlug) {
+/* slug: parent slug as stored in Sanity; urlSubSlug: sub-treatment slug as in the address. */
+async function getSubTreatment(slug, urlSubSlug) {
   if (!hasSubPages(slug)) return null;
+  const subSlug = resolveSubSlug(slug, urlSubSlug);
   let data = null;
   try {
-    data = await client.fetch(SUB_TREATMENT_QUERY, { slug, subSlug });
+    data = await client.fetch(SUB_TREATMENT_QUERY, {
+      slug,
+      subSlugs: [...new Set([subSlug, ...slugCandidates(urlSubSlug)])],
+    });
   } catch {
     /* Sanity unreachable — local content below */
   }
@@ -36,7 +45,9 @@ async function getSubTreatment(slug, subSlug) {
 }
 
 export async function generateMetadata({ params }) {
-  const { slug, subSlug } = await params;
+  const p = await params;
+  const slug = fromUrlSlug(p.slug); // parent slug as stored in Sanity
+  const subSlug = p.subSlug;
   const t = await getSubTreatment(slug, subSlug);
 
   if (!t) {
@@ -45,7 +56,7 @@ export async function generateMetadata({ params }) {
 
   const title = t.seoTitle || `${t.label} Newcastle | Kensley Aesthetics`;
   const description = (t.seoDescription || t.tagline || `${t.label} at Kensley Aesthetics in Jesmond, Newcastle.`).slice(0, 160);
-  const url = `${SITE_URL}/main-treatments/${slug}/${subSlug}`;
+  const url = `${SITE_URL}${subTreatmentUrl(slug, subSlug)}`;
 
   return {
     title,
@@ -64,11 +75,13 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function SubTreatmentDetailPage({ params }) {
-  const { slug, subSlug } = await params;
+  const p = await params;
+  const slug = fromUrlSlug(p.slug); // parent slug as stored in Sanity
+  const subSlug = p.subSlug;
   const t = await getSubTreatment(slug, subSlug);
 
   const parentLabel = t?.parentLabel || slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-  const url = `${SITE_URL}/main-treatments/${slug}/${subSlug}`;
+  const url = `${SITE_URL}${subTreatmentUrl(slug, subSlug)}`;
 
   const graph = t ? [
     {
@@ -88,7 +101,7 @@ export default async function SubTreatmentDetailPage({ params }) {
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
         { '@type': 'ListItem', position: 2, name: 'Treatments', item: `${SITE_URL}/treatments` },
-        { '@type': 'ListItem', position: 3, name: parentLabel, item: `${SITE_URL}/main-treatments/${slug}` },
+        { '@type': 'ListItem', position: 3, name: parentLabel, item: `${SITE_URL}${mainTreatmentUrl(slug)}` },
         { '@type': 'ListItem', position: 4, name: t.label, item: url },
       ],
     },

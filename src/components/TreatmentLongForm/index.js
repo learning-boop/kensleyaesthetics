@@ -7,7 +7,7 @@ import Image from 'next/image';
 import { Link } from 'react-router-dom';
 import RichText from '../RichText';
 import { sanityImg, sanityRatioStyle } from '../../utils/sanityImage';
-import { subTreatmentPath } from '../../data/richTreatments';
+import { hasSubPages, subTreatmentPath } from '../../data/richTreatments';
 import './TreatmentLongForm.css';
 
 /* Booking goes to /book (same as the site's appointment buttons), as a real link. */
@@ -59,9 +59,14 @@ export function LongFormSections({ sections = [], offset = 0 }) {
   ));
 }
 
-/* One row per sub-treatment: image on one side, content on the other, alternating. */
+/* One row per sub-treatment: image on one side, content on the other, alternating.
+ * Where the treatment has sub-treatment pages (SUB_PAGE_PARENTS), the image, title and
+ * button open the row's own page. Otherwise (PRP, Hair Loss, Microneedling) the row is
+ * not a link: it only gets a button when a related page is set on it (cardLinkUrl +
+ * cardLinkLabel; see withLocalMain in richTreatments.js for the local fallback). */
 export function TreatmentRows({ parentSlug, heading, intro, items = [] }) {
   if (!items.length) return null;
+  const hasPages = hasSubPages(parentSlug);
   return (
     <section className="lf-rows" id="treatments" aria-labelledby="lf-rows-title">
       <header className="lf-rows__header">
@@ -71,21 +76,31 @@ export function TreatmentRows({ parentSlug, heading, intro, items = [] }) {
 
       <ol className="lf-rows__list">
         {items.map((s, i) => {
-          const href = subTreatmentPath(parentSlug, s.slug);
+          const pageHref = hasPages ? subTreatmentPath(parentSlug, s.slug) : null;
+          const buttonHref = s.cardLinkUrl || pageHref;
           const num = String(i + 1).padStart(2, '0');
           const title = s.cardTitle || s.name;
+          const media = <TreatmentMedia image={s.image} alt={title} num={num} label={s.name} />;
           return (
             <li key={s.slug} className={`lf-row${i % 2 ? ' lf-row--reverse' : ''}`}>
-              <Link to={href} className="lf-row__media" style={sanityRatioStyle(s.image)} tabIndex={-1} aria-hidden="true">
-                <TreatmentMedia image={s.image} alt={title} num={num} label={s.name} />
-              </Link>
+              {pageHref ? (
+                <Link to={pageHref} className="lf-row__media" style={sanityRatioStyle(s.image)} tabIndex={-1} aria-hidden="true">
+                  {media}
+                </Link>
+              ) : (
+                <div className="lf-row__media" style={sanityRatioStyle(s.image)}>{media}</div>
+              )}
               <div className="lf-row__content">
                 <span className="lf-row__num">{num}</span>
                 <h3 className="lf-row__title">
-                  <Link to={href}>{title}</Link>
+                  {pageHref ? <Link to={pageHref}>{title}</Link> : title}
                 </h3>
                 <RichText text={s.cardBody || s.tagline} className="rt lf-rich lf-row__body" />
-                <Link to={href} className="lf-btn lf-btn--dark">{s.cardLinkLabel || `Explore ${s.name}`}</Link>
+                {buttonHref && (
+                  <Link to={buttonHref} className={`lf-btn ${pageHref ? 'lf-btn--dark' : 'lf-btn--ghost'}`}>
+                    {s.cardLinkLabel || (pageHref ? `Explore ${s.name}` : 'Learn More')}
+                  </Link>
+                )}
               </div>
             </li>
           );

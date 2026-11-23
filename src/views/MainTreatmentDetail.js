@@ -11,13 +11,15 @@ import { TREATMENT_KEYWORDS } from '../data/keywords';
 import { STATIC_SUB_TREATMENTS } from '../data/subTreatments';
 import { STATIC_MAIN_TREATMENTS } from '../data/mainTreatments';
 import { treatmentFaqs } from '../data/pageFaqs';
-import { hasSubPages, isRich, withLocalMain } from '../data/richTreatments';
+import { isLongForm, isRich, withLocalMain } from '../data/richTreatments';
+import { fromUrlSlug, mainTreatmentUrl } from '../lib/treatmentUrls';
 import './pages.css';
 import './TreatmentDetail.css';
 import './MainTreatmentDetail.css';
 
 function MainTreatmentDetail({ initialTreatment = null }) {
-  const { slug } = useParams();
+  // The address ends with the location; `slug` is the short slug stored in Sanity.
+  const slug = fromUrlSlug(useParams().slug);
   const { openDrawer } = useAppointment();
 
   const [treatment, setTreatment] = useState(initialTreatment);
@@ -33,7 +35,7 @@ function MainTreatmentDetail({ initialTreatment = null }) {
     client.fetch(MAIN_TREATMENT_DETAIL_QUERY, { slug })
       .catch(() => null)
       .then(data => {
-        if (hasSubPages(slug)) {
+        if (isLongForm(slug)) {
           data = withLocalMain(slug, data);
         } else if (data) {
           if (!data.subTreatments || data.subTreatments.length === 0) {
@@ -74,9 +76,10 @@ function MainTreatmentDetail({ initialTreatment = null }) {
     </div>
   );
 
-  // Long-form layout (Dermal Fillers): content sections, treatment rows, closing CTA.
+  // Long-form layout: content sections, treatment rows, closing CTA.
+  // Rows open a sub-treatment page only where those exist (see TreatmentRows).
   const rich     = isRich(treatment);
-  const showRows = rich && hasSubPages(slug) && (treatment.subTreatments || []).length > 0;
+  const showRows = rich && isLongForm(slug) && (treatment.subTreatments || []).length > 0;
 
   const reviews = treatment.reviews || [];
   const prevReview = () => { setSlideDir('left');  setReviewIndex(i => (i - 1 + reviews.length) % reviews.length); };
@@ -113,10 +116,10 @@ function MainTreatmentDetail({ initialTreatment = null }) {
           '@graph': [
             {
               '@type': 'Service',
-              '@id': `https://kensleyaesthetics.com/main-treatments/${slug}#service`,
+              '@id': `https://kensleyaesthetics.com${mainTreatmentUrl(slug)}#service`,
               name: treatment.heroTitle || `${treatment.label} Newcastle`,
               description: treatment.tagline || treatment.description,
-              url: `https://kensleyaesthetics.com/main-treatments/${slug}`,
+              url: `https://kensleyaesthetics.com${mainTreatmentUrl(slug)}`,
               provider: { '@id': 'https://kensleyaesthetics.com/#clinic' },
               areaServed: [
                 { '@type': 'City', name: 'Newcastle upon Tyne' },
@@ -224,7 +227,13 @@ function MainTreatmentDetail({ initialTreatment = null }) {
                     </span>
                   </button>
                   <div className={`mtd-faq__answer ${openFaq === i ? 'mtd-faq__answer--open' : ''}`}>
-                    <p className="mtd-faq__answer-text">{faq.a}</p>
+                    <p className={`mtd-faq__answer-text${faq.linkUrl && faq.linkLabel ? ' mtd-faq__answer-text--linked' : ''}`}>{faq.a}</p>
+                    {faq.linkUrl && faq.linkLabel && (
+                      <p className="mtd-faq__related">
+                        Related page:{' '}
+                        <Link to={faq.linkUrl} tabIndex={openFaq === i ? undefined : -1}>{faq.linkLabel}</Link>
+                      </p>
+                    )}
                   </div>
                 </div>
               ))}

@@ -17,6 +17,7 @@ export const subTreatment = defineType({
       name: 'slug',
       title: 'Slug',
       type: 'slug',
+      description: 'Short name without the location, e.g. "lip-fillers". The website adds "-newcastle-upon-tyne" to the page address automatically.',
       options: { source: 'label', maxLength: 96 },
       validation: Rule => Rule.required(),
     }),
@@ -124,6 +125,12 @@ export const subTreatment = defineType({
       title: 'Row Button Label',
       type: 'string',
       description: 'e.g. "Explore Lip Fillers"',
+    }),
+    defineField({
+      name: 'cardLinkUrl',
+      title: 'Row Button Link (optional)',
+      type: 'string',
+      description: 'Site path of a related page, e.g. "/main-treatments/microneedling". Leave empty when the treatment has its own page — the button then opens that page. Used by PRP, whose rows have no pages of their own.',
     }),
     defineField({
       name: 'pageSections',

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { localizeTreatmentPath } from '../../lib/treatmentUrls';
 
 export const SITE_NAME = 'Kensley Aesthetics';
 export const SITE_URL  = 'https://kensleyaesthetics.com';
@@ -34,7 +35,8 @@ function upsertJsonLd(id, data) {
 
 /* Normalise a path to the canonical form used site-wide. */
 export function canonicalFor(path = '/') {
-  const clean = path.split(/[?#]/)[0].replace(/\/+$/, '');
+  // Treatment pages: the location ending is part of the address (src/lib/treatmentUrls.js).
+  const clean = localizeTreatmentPath(path.split(/[?#]/)[0]).replace(/\/+$/, '');
   return `${SITE_URL}${clean || '/'}`;
 }
 
@@ -113,7 +115,7 @@ export default function SeoHead({
     upsertJsonLd('seo-faq',        faqPageLd(JSON.parse(faqsKey) || []));
     upsertJsonLd('seo-breadcrumb', breadcrumbLd(JSON.parse(crumbsKey) || []));
 
-    document.documentElement.setAttribute('data-seo-path', path.replace(/\/+$/, '') || '/');
+    document.documentElement.setAttribute('data-seo-path', localizeTreatmentPath(path).replace(/\/+$/, '') || '/');
 
     return () => {
       document.documentElement.removeAttribute('data-seo-path');

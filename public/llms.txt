@@ -21,24 +21,24 @@ Website: https://kensleyaesthetics.com
 - Book an Appointment: https://kensleyaesthetics.com/book
 
 ## Main treatments offered
-- Anti-Wrinkle Treatments (Botulinum toxin): https://kensleyaesthetics.com/main-treatments/anti-wrinkle-treatments
-- Dermal Fillers: https://kensleyaesthetics.com/main-treatments/dermal-fillers
-  - Lip Fillers: https://kensleyaesthetics.com/main-treatments/dermal-fillers/lip-fillers
-  - Cheek Fillers: https://kensleyaesthetics.com/main-treatments/dermal-fillers/cheek-fillers
-  - Chin Fillers: https://kensleyaesthetics.com/main-treatments/dermal-fillers/chin-fillers
-  - Jawline Fillers: https://kensleyaesthetics.com/main-treatments/dermal-fillers/jawline-fillers
-  - Nasolabial Fold Fillers: https://kensleyaesthetics.com/main-treatments/dermal-fillers/nasolabial-fold-fillers
-  - Marionette Line Fillers: https://kensleyaesthetics.com/main-treatments/dermal-fillers/marionette-line-fillers
-  - Facial Balancing: https://kensleyaesthetics.com/main-treatments/dermal-fillers/facial-balancing
-  - Non-Surgical Rhinoplasty: https://kensleyaesthetics.com/main-treatments/dermal-fillers/non-surgical-rhinoplasty
-  - Tear Trough Fillers: https://kensleyaesthetics.com/main-treatments/dermal-fillers/tear-trough-fillers
-  - Temple Fillers: https://kensleyaesthetics.com/main-treatments/dermal-fillers/temple-fillers
-- Skin Boosters (Profhilo, Restylane Vital, Juvederm Volite): https://kensleyaesthetics.com/main-treatments/skin-boosters
-- Regenerative Treatments (PRP, PNCT, Exosomes): https://kensleyaesthetics.com/main-treatments/regenerative-treatments
-- Biostimulators (Sculptra, Radiesse): https://kensleyaesthetics.com/main-treatments/biostimulators
-- Microneedling: https://kensleyaesthetics.com/main-treatments/microneedling
-- RF Microneedling: https://kensleyaesthetics.com/main-treatments/rf-microneedling
-- HIFU (High-Intensity Focused Ultrasound): https://kensleyaesthetics.com/main-treatments/hifu
+- Anti-Wrinkle Treatments (Botulinum toxin): https://kensleyaesthetics.com/main-treatments/anti-wrinkle-treatments-newcastle-upon-tyne
+- Dermal Fillers: https://kensleyaesthetics.com/main-treatments/dermal-fillers-newcastle-upon-tyne
+  - Lip Fillers: https://kensleyaesthetics.com/main-treatments/dermal-fillers-newcastle-upon-tyne/lip-fillers-newcastle-upon-tyne
+  - Cheek Fillers: https://kensleyaesthetics.com/main-treatments/dermal-fillers-newcastle-upon-tyne/cheek-fillers-newcastle-upon-tyne
+  - Chin Fillers: https://kensleyaesthetics.com/main-treatments/dermal-fillers-newcastle-upon-tyne/chin-fillers-newcastle-upon-tyne
+  - Jawline Fillers: https://kensleyaesthetics.com/main-treatments/dermal-fillers-newcastle-upon-tyne/jawline-fillers-newcastle-upon-tyne
+  - Nasolabial Fold Fillers: https://kensleyaesthetics.com/main-treatments/dermal-fillers-newcastle-upon-tyne/nasolabial-fold-fillers-newcastle-upon-tyne
+  - Marionette Line Fillers: https://kensleyaesthetics.com/main-treatments/dermal-fillers-newcastle-upon-tyne/marionette-line-fillers-newcastle-upon-tyne
+  - Facial Balancing: https://kensleyaesthetics.com/main-treatments/dermal-fillers-newcastle-upon-tyne/facial-balancing-newcastle-upon-tyne
+  - Non-Surgical Rhinoplasty: https://kensleyaesthetics.com/main-treatments/dermal-fillers-newcastle-upon-tyne/non-surgical-rhinoplasty-newcastle-upon-tyne
+  - Tear Trough Fillers: https://kensleyaesthetics.com/main-treatments/dermal-fillers-newcastle-upon-tyne/tear-trough-fillers-newcastle-upon-tyne
+  - Temple Fillers: https://kensleyaesthetics.com/main-treatments/dermal-fillers-newcastle-upon-tyne/temple-fillers-newcastle-upon-tyne
+- Skin Boosters (Profhilo, Restylane Vital, Juvederm Volite): https://kensleyaesthetics.com/main-treatments/skin-boosters-newcastle-upon-tyne
+- Regenerative Treatments (PRP, PNCT, Exosomes): https://kensleyaesthetics.com/main-treatments/regenerative-treatments-newcastle-upon-tyne
+- Biostimulators (Sculptra, Radiesse): https://kensleyaesthetics.com/main-treatments/biostimulators-newcastle-upon-tyne
+- Microneedling: https://kensleyaesthetics.com/main-treatments/microneedling-newcastle-upon-tyne
+- RF Microneedling: https://kensleyaesthetics.com/main-treatments/rf-microneedling-newcastle-upon-tyne
+- HIFU (High-Intensity Focused Ultrasound): https://kensleyaesthetics.com/main-treatments/hifu-newcastle-upon-tyne
 
 ## Social profiles
 - Instagram: https://www.instagram.com/kensleyaesthetics/

@@ -80,8 +80,8 @@ export const RECENT_POSTS_QUERY = `*[_type == "blogPost" && publishedAt <= now()
 
 // ── Main treatment detail page ───────────────────────────
 // Shared by app/main-treatments/[slug]/page.js and src/views/MainTreatmentDetail.js.
-// The long-form fields (heroTitle … ctaLabel) are used by treatments in
-// SUB_PAGE_PARENTS (src/data/richTreatments.js); other treatments ignore them.
+// The long-form fields (heroTitle … ctaLabel) are used by the long-form
+// treatments (src/data/richTreatments.js); other treatments ignore them.
 const PAGE_SECTION = `{ heading, body, linkLabel, linkUrl }`
 
 export const MAIN_TREATMENT_DETAIL_QUERY = `*[_type == "mainTreatment" && slug.current == $slug][0] {
@@ -95,7 +95,7 @@ export const MAIN_TREATMENT_DETAIL_QUERY = `*[_type == "mainTreatment" && slug.c
   "reviews": reviews[].asset->url,
   benefits,
   ideal,
-  faqs[] { q, a },
+  faqs[] { q, a, linkLabel, linkUrl },
   seoTitle,
   seoDescription,
   heroTitle,
@@ -123,12 +123,14 @@ export const MAIN_TREATMENT_DETAIL_QUERY = `*[_type == "mainTreatment" && slug.c
     cardTitle,
     cardBody,
     cardLinkLabel,
+    cardLinkUrl,
   }
 }`
 
 // ── Sub-Treatment ─────────────────────────────────────────
-// Single sub-treatment detail page — matched by its own slug + parent slug
-export const SUB_TREATMENT_QUERY = `*[_type == "subTreatment" && slug.current == $subSlug && parentTreatment->slug.current == $slug][0] {
+// Single sub-treatment detail page — matched by its own slug + parent slug.
+// $subSlugs: the slugs the address can stand for (src/lib/treatmentUrls.js → slugCandidates).
+export const SUB_TREATMENT_QUERY = `*[_type == "subTreatment" && slug.current in $subSlugs && parentTreatment->slug.current == $slug][0] {
   label,
   "slug": slug.current,
   group,

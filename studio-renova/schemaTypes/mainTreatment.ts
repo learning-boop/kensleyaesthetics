@@ -22,6 +22,7 @@ export const mainTreatment = defineType({
       name: 'slug',
       title: 'Slug',
       type: 'slug',
+      description: 'Short name without the location, e.g. "dermal-fillers". The website adds "-newcastle-upon-tyne" to the page address automatically.',
       options: { source: 'label', maxLength: 96 },
       validation: Rule => Rule.required(),
     }),
@@ -78,6 +79,8 @@ export const mainTreatment = defineType({
           fields: [
             defineField({ name: 'q', title: 'Question', type: 'string', validation: Rule => Rule.required() }),
             defineField({ name: 'a', title: 'Answer', type: 'text', rows: 3, validation: Rule => Rule.required() }),
+            defineField({ name: 'linkLabel', title: 'Related page label (optional)', type: 'string', description: 'Shown under the answer as "Related page: …", e.g. "Microneedling in Newcastle".' }),
+            defineField({ name: 'linkUrl', title: 'Related page link (optional)', type: 'string', description: 'Site path, e.g. "/main-treatments/microneedling".' }),
           ],
           preview: { select: { title: 'q' } },
         }),

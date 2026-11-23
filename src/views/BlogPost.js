@@ -8,6 +8,7 @@ import SeoHead from '../components/SeoHead';
 import { SITE_URL } from '../components/SeoHead';
 import CtaSection from '../components/CtaSection';
 import RichText from '../components/RichText';
+import { localizeTreatmentPath } from '../lib/treatmentUrls';
 import './pages.css';
 import './Blog.css';
 
@@ -41,7 +42,7 @@ const portableTextComponents = {
     underline: ({ children }) => <u>{children}</u>,
     link: ({ value, children }) => (
       <a
-        href={value?.href}
+        href={localizeTreatmentPath(value?.href)}
         target={value?.blank ? '_blank' : '_self'}
         rel={value?.blank ? 'noopener noreferrer' : undefined}
         className="bp-link"
