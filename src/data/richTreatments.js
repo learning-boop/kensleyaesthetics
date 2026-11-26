@@ -4,7 +4,8 @@
  * sub-treatment pages at /main-treatments/<slug>/<sub-slug>.
  *
  * Sub-treatment pages were removed site-wide in Nov 2026. Only the
- * treatments listed in SUB_PAGE_PARENTS have them again; every other
+ * treatments listed in SUB_PAGE_PARENTS (Dermal Fillers, Anti-Wrinkle, Skin Boosters,
+ * Biostimulators) have them again; every other
  * /main-treatments/<slug>/<sub> URL still answers 410 Gone (public/.htaccess).
  *
  * Sanity is the source of truth. The local content below is used only
@@ -26,14 +27,31 @@ import {
   SKIN_BOOSTERS_MAIN,
   SKIN_BOOSTERS_SUBS,
 } from './skinBoostersContent';
+import {
+  BIOSTIMULATORS_SLUG,
+  BIOSTIMULATORS_MAIN,
+  BIOSTIMULATORS_SUBS,
+} from './biostimulatorsContent';
 
-export const SUB_PAGE_PARENTS = [DERMAL_FILLERS_SLUG, ANTI_WRINKLE_SLUG, SKIN_BOOSTERS_SLUG];
+export const SUB_PAGE_PARENTS = [DERMAL_FILLERS_SLUG, ANTI_WRINKLE_SLUG, SKIN_BOOSTERS_SLUG, BIOSTIMULATORS_SLUG];
 
 const LOCAL_CONTENT = {
   [DERMAL_FILLERS_SLUG]: { main: DERMAL_FILLERS_MAIN, subs: DERMAL_FILLERS_SUBS },
   [ANTI_WRINKLE_SLUG]: { main: ANTI_WRINKLE_MAIN, subs: ANTI_WRINKLE_SUBS },
   [SKIN_BOOSTERS_SLUG]: { main: SKIN_BOOSTERS_MAIN, subs: SKIN_BOOSTERS_SUBS },
+  [BIOSTIMULATORS_SLUG]: { main: BIOSTIMULATORS_MAIN, subs: BIOSTIMULATORS_SUBS },
 };
+
+/** Live (not held) local sub-treatments for a parent. */
+const liveSubs = (slug) => (LOCAL_CONTENT[slug]?.subs || []).filter((s) => !s.held);
+
+/**
+ * Sub-treatment pages whose content exists but must not be published yet
+ * (e.g. Genefill DX, pending a safety-notice review). Never built, never
+ * listed — even if someone adds them to the parent's list in Studio.
+ */
+export const isHeldSub = (slug, subSlug) =>
+  Boolean((LOCAL_CONTENT[slug]?.subs || []).find((s) => s.slug === subSlug && s.held));
 
 export const hasSubPages = (slug) => SUB_PAGE_PARENTS.includes(slug);
 
@@ -63,7 +81,12 @@ function localCard(sub) {
  */
 export function withLocalMain(slug, sanityDoc) {
   const local = LOCAL_CONTENT[slug];
-  if (!local || isRich(sanityDoc)) return sanityDoc;
+  if (!local) return sanityDoc;
+  if (isRich(sanityDoc)) {
+    // Held pages (not built) never get a row, even if listed in Studio.
+    const subs = (sanityDoc.subTreatments || []).filter((s) => !isHeldSub(slug, s?.slug));
+    return { ...sanityDoc, subTreatments: subs };
+  }
   const { image, ...main } = local.main;
   return {
     ...(sanityDoc || {}),
@@ -72,23 +95,24 @@ export function withLocalMain(slug, sanityDoc) {
     image: sanityDoc?.image || image || null,
     image_second: null,
     reviews: sanityDoc?.reviews || [],
-    subTreatments: local.subs.map(localCard),
+    subTreatments: liveSubs(slug).map(localCard),
   };
 }
 
 /** Sub-treatment slugs from local content (used before the Sanity push). */
 export function localSubSlugs(slug) {
-  return (LOCAL_CONTENT[slug]?.subs || []).map((s) => s.slug);
+  return liveSubs(slug).map((s) => s.slug);
 }
 
 /** A single sub-treatment page from local content, shaped like SUB_TREATMENT_QUERY. */
 export function localSub(slug, subSlug) {
   const local = LOCAL_CONTENT[slug];
   if (!local) return null;
-  const sub = local.subs.find((s) => s.slug === subSlug);
+  const subs = liveSubs(slug);
+  const sub = subs.find((s) => s.slug === subSlug);
   if (!sub) return null;
-  const bySlug = Object.fromEntries(local.subs.map((s) => [s.slug, s]));
-  const { _id, oldSlug, related, ...fields } = sub;
+  const bySlug = Object.fromEntries(subs.map((s) => [s.slug, s]));
+  const { _id, oldSlug, related, held, ...fields } = sub;
   return {
     ...fields,
     relatedTreatments: (related || [])

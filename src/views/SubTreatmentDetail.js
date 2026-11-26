@@ -29,8 +29,14 @@ function SubTreatmentDetail({ initialTreatment = null }) {
     // initialTreatment (from static build) is shown until the fetch completes.
     if (!slug || !subSlug) return;
     client.fetch(SUB_TREATMENT_QUERY, { slug, subSlug })
-      .catch(() => null)
-      .then(data => {
+      .then(data => ({ ok: true, data }), () => ({ ok: false, data: null }))
+      .then(({ ok, data }) => {
+        // Request failed (offline, blocked, Sanity down): keep the content this page
+        // was built with. Never swap it for the old hard-coded copy in src/data.
+        if (!ok && initialTreatment) {
+          setLoading(false);
+          return;
+        }
         // Long-form treatments (Dermal Fillers): local content until it has been pushed to Sanity.
         if (hasSubPages(slug) && !isRich(data)) {
           const local = localSub(slug, subSlug);

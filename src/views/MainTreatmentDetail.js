@@ -31,8 +31,14 @@ function MainTreatmentDetail({ initialTreatment = null }) {
     // initialTreatment (from static build) is shown until the fetch completes.
     if (!slug) return;
     client.fetch(MAIN_TREATMENT_DETAIL_QUERY, { slug })
-      .catch(() => null)
-      .then(data => {
+      .then(data => ({ ok: true, data }), () => ({ ok: false, data: null }))
+      .then(({ ok, data }) => {
+        // Request failed (offline, blocked, Sanity down): keep the content this page
+        // was built with. Never swap it for the old hard-coded copy in src/data.
+        if (!ok && initialTreatment) {
+          setLoading(false);
+          return;
+        }
         if (hasSubPages(slug)) {
           data = withLocalMain(slug, data);
         } else if (data) {

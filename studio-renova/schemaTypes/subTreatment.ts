@@ -1,4 +1,5 @@
 import { defineType, defineField, defineArrayMember } from 'sanity'
+import { slugValidation, slugify, PAGE_SLUG_WARNING } from './slugRules'
 
 export const subTreatment = defineType({
   name: 'subTreatment',
@@ -17,8 +18,9 @@ export const subTreatment = defineType({
       name: 'slug',
       title: 'Slug',
       type: 'slug',
-      options: { source: 'label', maxLength: 96 },
-      validation: Rule => Rule.required(),
+      description: PAGE_SLUG_WARNING,
+      options: { source: 'label', maxLength: 96, slugify },
+      validation: slugValidation,
     }),
     defineField({
       name: 'parentTreatment',

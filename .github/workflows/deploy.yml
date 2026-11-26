@@ -3,6 +3,23 @@ name: Build & Deploy to cPanel
 on:
   push:
     branches: [main]
+  # Sanity content is baked into the static pages at build time, so a publish in
+  # Studio must rebuild the site. A Sanity webhook calls GitHub's
+  # repository_dispatch API with {"event_type": "sanity-publish"}.
+  repository_dispatch:
+    types: [sanity-publish]
+  # "Run workflow" button on the Actions tab — manual rebuild at any time.
+  workflow_dispatch:
+  # Safety net: rebuild once a day (03:17 UK time in winter) so scheduled blog
+  # posts (publishedAt in the future) go live even if nobody publishes anything.
+  schedule:
+    - cron: '17 3 * * *'
+
+# One deploy at a time. A burst of publishes queues a single extra build
+# (GitHub keeps only the newest pending run) instead of uploading in parallel.
+concurrency:
+  group: deploy-cpanel
+  cancel-in-progress: false
 
 jobs:
   deploy:

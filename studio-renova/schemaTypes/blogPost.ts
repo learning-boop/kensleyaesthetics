@@ -1,4 +1,5 @@
 import { defineType, defineField, defineArrayMember } from 'sanity'
+import { slugValidation, slugify } from './slugRules'
 
 export const blogPost = defineType({
   name: 'blogPost',
@@ -17,9 +18,9 @@ export const blogPost = defineType({
       name: 'slug',
       title: 'Slug (URL)',
       type: 'slug',
-      description: 'Auto-generated from the title. Click "Generate" then save.',
-      options: { source: 'title', maxLength: 96 },
-      validation: Rule => Rule.required(),
+      description: 'Auto-generated from the title. Click "Generate" then save. Letters, numbers and hyphens only (no spaces, no /blog/). Don\'t change it once the post is live.',
+      options: { source: 'title', maxLength: 96, slugify },
+      validation: slugValidation,
     }),
     defineField({
       name: 'publishedAt',

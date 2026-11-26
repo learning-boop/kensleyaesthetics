@@ -4,6 +4,7 @@ import { client } from '@/src/lib/sanityClient';
 import { getSubPageParams } from '@/src/lib/subPages';
 import { isWinterEditLive } from '@/src/data/winterEdit';
 import { isMovedMainTreatment } from '@/src/data/movedTreatments';
+import { isUrlSlug } from '@/src/lib/slugs';
 
 const SITE_URL = 'https://kensleyaesthetics.com';
 
@@ -34,7 +35,7 @@ const FALLBACK_MAIN_TREATMENT_SLUGS = [
 async function fetchSlugs(query, fallback) {
   try {
     const rows = await client.fetch(query);
-    const slugs = (rows || []).map((r) => r.slug).filter(Boolean);
+    const slugs = (rows || []).map((r) => r.slug).filter(isUrlSlug);
     return slugs.length ? slugs : fallback;
   } catch {
     return fallback;
@@ -43,8 +44,9 @@ async function fetchSlugs(query, fallback) {
 
 async function fetchBlogPosts() {
   try {
-    const rows = await client.fetch(`*[_type == "blogPost" && defined(slug.current)]{ "slug": slug.current, publishedAt, _updatedAt }`);
-    return rows || [];
+    // Same filter as app/blog/[slug]/page.js, so only built posts are listed.
+    const rows = await client.fetch(`*[_type == "blogPost" && defined(slug.current) && publishedAt <= now()]{ "slug": slug.current, publishedAt, _updatedAt }`);
+    return (rows || []).filter((r) => isUrlSlug(r.slug));
   } catch {
     return [];
   }

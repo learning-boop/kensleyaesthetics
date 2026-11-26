@@ -1,3 +1,4 @@
+import { usableSlugs } from '@/src/lib/slugs';
 import { client } from '@/src/lib/sanityClient';
 import TreatmentDetailClient from './TreatmentDetailClient';
 
@@ -5,7 +6,7 @@ const SITE_URL = 'https://kensleyaesthetics.com';
 
 export async function generateStaticParams() {
   const treatments = await client.fetch(`*[_type == "treatment"]{ "slug": slug.current }`);
-  return treatments.map((t) => ({ slug: t.slug }));
+  return usableSlugs(treatments.map((t) => t.slug), 'treatment').map((slug) => ({ slug }));
 }
 
 const FULL_QUERY = `*[_type == "treatment" && slug.current == $slug][0] {

@@ -5,13 +5,14 @@ import { TREATMENT_KEYWORDS } from '@/src/data/keywords';
 import { treatmentFaqs } from '@/src/data/pageFaqs';
 import { withLocalMain, hasSubPages } from '@/src/data/richTreatments';
 import { isMovedMainTreatment } from '@/src/data/movedTreatments';
+import { usableSlugs } from '@/src/lib/slugs';
 import MainTreatmentDetailClient from './MainTreatmentDetailClient';
 
 const SITE_URL = 'https://kensleyaesthetics.com';
 
 export async function generateStaticParams() {
   const sanity = await client.fetch(`*[_type == "mainTreatment"]{ "slug": slug.current }`);
-  const sanitySlugs = sanity.map((t) => t.slug);
+  const sanitySlugs = usableSlugs(sanity.map((t) => t.slug), 'mainTreatment');
   const staticSlugs = Object.keys(STATIC_MAIN_TREATMENTS);
   // Profhilo / Polynucleotides moved under Skin Boosters (Nov 2026): not built, old URL 301s.
   const allSlugs = [...new Set([...sanitySlugs, ...staticSlugs])].filter((s) => !isMovedMainTreatment(s));

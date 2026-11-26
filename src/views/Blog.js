@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { Link } from 'react-router-dom';
 import { client, BLOG_POSTS_QUERY } from '../lib/sanityClient';
 import { sanityImg, sanitySrcSet } from '../utils/sanityImage';
+import { isUrlSlug } from '../lib/slugs';
 import PageHero from '../components/PageHero';
 import CtaSection from '../components/CtaSection';
 import SeoHead from '../components/SeoHead';
@@ -61,7 +62,9 @@ function Blog({ initialPosts = null }) {
 
   useEffect(() => {
     client.fetch(BLOG_POSTS_QUERY)
-      .then(setPosts)
+      // Skip posts whose slug can't be a page URL (they are not built either).
+      .then((rows) => setPosts((rows || []).filter((p) => isUrlSlug(p.slug))))
+      .catch(() => { /* keep the list that was built into the page */ })
       .finally(() => setLoading(false));
   }, []);
 

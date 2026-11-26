@@ -5,7 +5,8 @@
  * so the sitemap only ever lists pages that were actually built.
  */
 import { client } from './sanityClient';
-import { SUB_PAGE_PARENTS, localSubSlugs } from '../data/richTreatments';
+import { SUB_PAGE_PARENTS, localSubSlugs, isHeldSub } from '../data/richTreatments';
+import { usableSlugs } from './slugs';
 
 const SUB_SLUGS_QUERY = `*[_type == "mainTreatment" && slug.current == $slug][0].subTreatments[]->slug.current`;
 
@@ -13,7 +14,7 @@ const SUB_SLUGS_QUERY = `*[_type == "mainTreatment" && slug.current == $slug][0]
 export async function getSubSlugs(slug) {
   try {
     const rows = await client.fetch(SUB_SLUGS_QUERY, { slug });
-    const slugs = (rows || []).filter(Boolean);
+    const slugs = usableSlugs(rows, `${slug} sub-treatments`).filter((s) => !isHeldSub(slug, s));
     if (slugs.length) return slugs;
   } catch {
     /* Sanity unreachable — fall back to local content */

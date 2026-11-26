@@ -2,12 +2,13 @@ import { notFound } from 'next/navigation';
 import { client, BLOG_POST_QUERY, RECENT_POSTS_QUERY } from '@/src/lib/sanityClient';
 import { faqPageJsonLd } from '@/src/data/pageFaqs';
 import BlogPostClient from './BlogPostClient';
+import { usableSlugs } from '@/src/lib/slugs';
 
 const SITE_URL = 'https://kensleyaesthetics.com';
 
 export async function generateStaticParams() {
   const posts = await client.fetch(`*[_type == "blogPost" && publishedAt <= now()]{ "slug": slug.current }`);
-  return posts.map((p) => ({ slug: p.slug }));
+  return usableSlugs(posts.map((p) => p.slug), 'blogPost').map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {

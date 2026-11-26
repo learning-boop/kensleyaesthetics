@@ -12,7 +12,7 @@
  *   /skin-concerns .................. Q7, Q9
  *   /main-treatments/dermal-fillers . (none — uses its own content-plan FAQs, Nov 2026)
  *   /main-treatments/skin-boosters .. (none — uses its own content-plan FAQs, Nov 2026)
- *   /main-treatments/biostimulators . Q6
+ *   /main-treatments/biostimulators . (none — uses its own content-plan FAQs, Nov 2026)
  *   /main-treatments/profhilo ....... (moved under Skin Boosters, Nov 2026 — Q4 retired)
  *   /main-treatments/polynucleotides  (moved under Skin Boosters, Nov 2026 — Q12 retired)
  *   /main-treatments/rf-microneedling Q11
@@ -233,14 +233,8 @@ export const TREATMENT_FAQ_UPDATES = {
   // skin-boosters: Q3 and Q5 were retired in Nov 2026 — the page now carries only the
   // FAQs from the Skin Boosters content plan (src/data/skinBoostersContent.js / Sanity).
 
-  biostimulators: [
-    // Q6
-    {
-      q: 'How do biostimulators compare with dermal fillers?',
-      replaces: ['Are biostimulators the same as dermal fillers?', 'Are biostimulators the same as fillers?'],
-      a: 'Traditional hyaluronic-acid dermal fillers usually aim to add volume or definition directly, while biostimulatory treatments are used to encourage tissue changes over time. The distinction is not absolute: individual products have different mechanisms, and some biostimulators also provide volume. Their safety profiles and reversibility can differ significantly.',
-    },
-  ],
+  // biostimulators: Q6 was retired in Nov 2026 — the page now carries only the
+  // FAQs from the Biostimulators content plan (src/data/biostimulatorsContent.js / Sanity).
 
   // profhilo (Q4) and polynucleotides (Q12): those pages moved under Skin Boosters in
   // Nov 2026 and use the content-plan FAQs there.

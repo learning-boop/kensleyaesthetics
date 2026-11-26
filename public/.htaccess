@@ -21,7 +21,8 @@ RewriteRule ^ https://kensleyaesthetics.com%{REQUEST_URI} [R=301,L]
 #    site's 404 page) for /main-treatments/<treatment>/<sub-treatment> in any form.
 #    Main treatment pages (/main-treatments/hifu) are not affected.
 #
-#    EXCEPTION (Nov 2026): Dermal Fillers has 10 live treatment pages again.
+#    EXCEPTION (Nov 2026): Dermal Fillers, Anti-Wrinkle, Skin Boosters and
+#    Biostimulators have live treatment pages again.
 #    a) Old Dermal Fillers URLs 301 to their new address (keep in sync with
 #       DERMAL_FILLERS_REDIRECTS in src/data/dermalFillersContent.js).
 RewriteRule ^main-treatments/dermal-fillers/lips-1ml(\.html)?/?$ /main-treatments/dermal-fillers/lip-fillers [R=301,L]
@@ -45,11 +46,17 @@ RewriteRule ^main-treatments/polynucleotides(\.html)?/?$ /main-treatments/skin-b
 RewriteRule ^main-treatments/skin-boosters/profhilo-skin-booster(\.html)?/?$ /main-treatments/skin-boosters/profhilo-newcastle [R=301,L]
 RewriteRule ^main-treatments/skin-boosters/polynucleotides(\.html)?/?$ /main-treatments/skin-boosters/polynucleotides-newcastle [R=301,L]
 RewriteRule ^main-treatments/skin-boosters/exosomes(\.html)?/?$ /main-treatments/skin-boosters/exosomes-newcastle [R=301,L]
+#    c3) Biostimulators (Nov 2026): old Radiesse slug 301s to the new page.
+#        Hyperdilute Radiesse is not in the new plan and stays 410.
+RewriteRule ^main-treatments/biostimulators/radiesse(\.html)?/?$ /main-treatments/biostimulators/radiesse-newcastle [R=301,L]
 #    d) Live sub-treatment pages skip the 410 rule. All conditions must pass
 #       (i.e. the URL is NOT a live page) for the 410 to fire.
+#       Biostimulators: Genefill DX (genefill-dx-newcastle) is held — add it
+#       only once it is released.
 RewriteCond %{REQUEST_URI} !^/main-treatments/dermal-fillers/(lip-fillers|cheek-fillers|chin-fillers|jawline-fillers|nasolabial-fold-fillers|marionette-line-fillers|facial-balancing|non-surgical-rhinoplasty|tear-trough-fillers|temple-fillers)(\.html|\.txt)?/?$
 RewriteCond %{REQUEST_URI} !^/main-treatments/anti-wrinkle-treatments/(frown-lines|forehead-lines|crows-feet|bunny-lines|gummy-smile|chin-dimpling|downturned-mouth-corners|masseter-jaw-muscles|neck-bands|underarm-sweating|trapezius-muscles)(\.html|\.txt)?/?$
 RewriteCond %{REQUEST_URI} !^/main-treatments/skin-boosters/(profhilo-newcastle|skinvive-newcastle|nctf-135-newcastle|polynucleotides-newcastle|exosomes-newcastle)(\.html|\.txt)?/?$
+RewriteCond %{REQUEST_URI} !^/main-treatments/biostimulators/(sculptra-newcastle|radiesse-newcastle|harmonyca-newcastle)(\.html|\.txt)?/?$
 RewriteRule ^main-treatments/[^/]+/[^/]+ - [G,L]
 
 # 0b) Only real location pages are public. Old town pages left on the server
